@@ -1,0 +1,16 @@
+{
+  "name": "automotive-lead-crm-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automotive lead management CRM with authenticated REST API, relational SQLite schema, RBAC, duplicate detection and pipeline history.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/app.js && node --test"
+  },
+  "engines": { "node": ">=22.5.0" }
+}

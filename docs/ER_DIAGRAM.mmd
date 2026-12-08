@@ -1,0 +1,22 @@
+erDiagram
+  USERS ||--o{ LEADS : creates
+  USERS o|--o{ LEADS : assigned_to
+  USERS ||--o{ LEAD_STAGE_HISTORY : changes
+  USERS ||--o{ DUPLICATE_LEAD_EVENTS : detects
+  CUSTOMERS ||--o{ LEADS : has
+  BRANDS ||--o{ LEADS : vehicle_brand
+  LEAD_SOURCES ||--o{ LEADS : originates_from
+  PIPELINE_STAGES ||--o{ LEADS : current_stage
+  LEADS ||--o{ LEAD_STAGE_HISTORY : records
+  LEADS o|--o{ DUPLICATE_LEAD_EVENTS : duplicate_match
+  PIPELINE_STAGES o|--o{ LEAD_STAGE_HISTORY : previous_stage
+  PIPELINE_STAGES ||--o{ LEAD_STAGE_HISTORY : next_stage
+
+  USERS { int id PK string name string email UK string password_hash string role }
+  CUSTOMERS { int id PK string full_name string phone string normalized_phone string email }
+  BRANDS { int id PK string name UK }
+  LEAD_SOURCES { int id PK string name UK }
+  PIPELINE_STAGES { int id PK string name UK int sort_order UK boolean is_terminal }
+  LEADS { int id PK int customer_id FK int brand_id FK int source_id FK int stage_id FK int assigned_to FK int created_by FK string title string priority }
+  LEAD_STAGE_HISTORY { int id PK int lead_id FK int from_stage_id FK int to_stage_id FK int changed_by FK datetime changed_at }
+  DUPLICATE_LEAD_EVENTS { int id PK int existing_lead_id FK int detected_by FK string attempted_phone string attempted_email string match_reason }
